@@ -1,0 +1,21 @@
+name: aeo-legal
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      AEO_ENVIRONMENT: ${AEO_ENVIRONMENT:-development}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AEO_FRONTEND_PORT:-5171}:8080"

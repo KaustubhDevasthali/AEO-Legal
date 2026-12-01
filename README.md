@@ -31,3 +31,7 @@ Open <http://127.0.0.1:5171>. The local backend serves `/healthz`, `/api/v1/info
 Copy `.env.example` to `.env` to customize Compose settings. `AEO_FRONTEND_PORT` controls the published port. `AEO_ENVIRONMENT` labels the running backend and defaults to `development`. For native runs, export these variables in the relevant terminals. If you change the native backend port, match the Uvicorn `--port` value and the frontend's `AEO_API_PORT` proxy target.
 
 With the backend environment active, run `python -m pytest` from `backend/`. From `frontend/`, run `npm test` and `npm run build`.
+
+## Repository
+
+This application is available under the [MIT license](LICENSE). Its GitHub Actions workflow runs the backend and frontend checks and validates Docker Compose when this directory is the repository root.
